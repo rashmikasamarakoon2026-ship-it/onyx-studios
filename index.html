@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ONYX Studios — ULTIMATE</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#030304;color:#fff;overflow-x:hidden}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999}
+.loader-text{font-size:48px;font-weight:800;letter-spacing:8px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor{width:18px;height:18px;border:2px solid #9d4edd;border-radius:50%;position:fixed;pointer-events:none;transform:translate(-50%,-50%);z-index:3000;transition:transform .08s linear}
+
+/* ===== NAVBAR ===== */
+header{position:fixed;width:100%;top:0;background:rgba(0,0,0,.55);backdrop-filter:blur(16px);z-index:1000;border-bottom:1px solid rgba(255,255,255,.05)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 70px}
+.logo{font-size:32px;font-weight:800;letter-spacing:4px}
+.logo span{color:#9d4edd}
+nav ul{display:flex;gap:36px;list-style:none}
+nav a{color:#fff;text-decoration:none;opacity:.85;transition:.3s}
+nav a:hover{opacity:1;color:#9d4edd}
+.btn-login{border:1px solid #9d4edd;padding:8px 18px;border-radius:20px}
+
+/* ===== HERO VIDEO ===== */
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero video{position:absolute;width:100%;height:100%;object-fit:cover;filter:brightness(.35)}
+.hero-content{position:relative;z-index:1}
+.hero h1{font-size:76px;font-weight:800;margin-bottom:20px}
+.hero p{opacity:.85;margin-bottom:40px}
+.cta{padding:18px 44px;border-radius:50px;border:none;background:#fff;color:#000;font-weight:700;cursor:pointer;transition:.35s}
+.cta:hover{transform:translateY(-6px);box-shadow:0 25px 50px rgba(157,78,221,.5)}
+
+/* ===== SECTIONS ===== */
+.section{padding:130px 9vw}
+.dark{background:#06060a}
+.title{font-size:46px;margin-bottom:70px;font-weight:700}
+
+/* ===== CARDS ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.card{background:#0e0e16;border-radius:24px;padding:45px;transition:.45s;border:1px solid rgba(255,255,255,.05)}
+.card:hover{transform:translateY(-14px) scale(1.02);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+
+/* ===== PORTFOLIO ===== */
+.portfolio-item{height:240px;border-radius:20px;background:linear-gradient(135deg,#1a1a25,#09090d);display:flex;align-items:center;justify-content:center;font-weight:600;opacity:.9;transition:.4s}
+.portfolio-item:hover{transform:scale(1.05)}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:70px 20px;background:#020203;color:#888}
+
+/* ===== LOGIN MODAL ===== */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:2000}
+.modal-box{background:#0e0e16;padding:45px;border-radius:24px;width:360px}
+.modal input{width:100%;padding:13px;margin:10px 0;border:none;border-radius:10px;background:#1b1b25;color:#fff}
+.close{float:right;cursor:pointer;font-size:22px}
+
+@media(max-width:768px){nav{padding:16px 22px}.hero h1{font-size:44px}}
+</style>
+</head>
+
+<body>
+
+<div id="loader"><div class="loader-text">ONYX</div></div>
+<div class="cursor" id="cursor"></div>
+
+<header>
+<nav>
+<div class="logo">ONYX <span>Studios</span></div>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="#" class="btn-login" onclick="openModal()">Client Login</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO WITH VIDEO -->
+<section class="hero">
+<video autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-working-on-video-editing-5176/1080p.mp4" type="video/mp4">
+</video>
+<div class="hero-content">
+<h1>ONYX STUDIOS</h1>
+<p>Elite Video Editing • Graphic Design • Motion</p>
+<button class="cta">Start Your Project</button>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+<div class="title">Elite Services</div>
+<div class="grid">
+<div class="card"><h3>Video Editing</h3><p>Commercials, YouTube, Films</p></div>
+<div class="card"><h3>Graphic Design</h3><p>Brand Identity & Social Media</p></div>
+<div class="card"><h3>Motion Graphics</h3><p>Logo Animation & VFX</p></div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section dark">
+<div class="title">Featured Work</div>
+<div class="grid">
+<div class="portfolio-item">Project 01</div>
+<div class="portfolio-item">Project 02</div>
+<div class="portfolio-item">Project 03</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+<div class="title">Contact</div>
+<p>Email: onyxstudios@email.com</p>
+<p>Instagram: @onyxstudios</p>
+</section>
+
+<footer>© 2026 ONYX Studios — Ultimate Edition</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<div class="close" onclick="closeModal()">✕</div>
+<h3>Client Portal</h3>
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<button class="cta" style="width:100%;margin-top:12px">Sign In</button>
+</div>
+</div>
+
+<script>
+// Loader
+window.addEventListener('load',()=>{
+setTimeout(()=>{loader.style.display='none'},1000)
+})
+
+// Custom Cursor
+const cursor=document.getElementById('cursor')
+document.addEventListener('mousemove',e=>{
+cursor.style.left=e.clientX+'px'
+cursor.style.top=e.clientY+'px'
+})
+
+// Modal
+function openModal(){loginModal.style.display='flex'}
+function closeModal(){loginModal.style.display='none'}
+</script>
+
+</body>
+</html>
